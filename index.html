@@ -77,14 +77,12 @@
         
         .main-content {
             display: flex;
-            flex-wrap: wrap;
-            padding: 30px;
+            flex-direction: column;
             gap: 30px;
+            padding: 30px;
         }
         
         .panel {
-            flex: 1;
-            min-width: 300px;
             padding: 30px;
             border-radius: 12px;
             background-color: rgba(20, 30, 48, 0.7);
@@ -109,7 +107,7 @@
         
         .items-container {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
             gap: 20px;
         }
         
@@ -133,10 +131,11 @@
         .item-number {
             font-weight: 700;
             color: #4fc3f7;
-            margin-bottom: 10px;
+            margin-bottom: 15px;
             font-size: 1.2rem;
             display: flex;
             align-items: center;
+            justify-content: space-between;
         }
         
         .item-number i {
@@ -151,6 +150,7 @@
             font-size: 1.1rem;
             transition: all 0.3s;
             color: #f0f0f0;
+            margin-bottom: 15px;
         }
         
         .item-input:focus {
@@ -163,39 +163,122 @@
             color: #aaa;
         }
         
-        .group-container {
+        /* 等级输入区域样式 */
+        .level-container {
             display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .level-label {
+            font-weight: 600;
+            color: #ff8a00;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+        
+        .level-input-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .level-input {
+            flex: 1;
+            padding: 12px 15px;
+            background: rgba(15, 25, 35, 0.8);
+            border: 1px solid rgba(100, 150, 200, 0.3);
+            border-radius: 8px;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            color: #f0f0f0;
+        }
+        
+        .level-input:focus {
+            outline: none;
+            border-color: #4fc3f7;
+            box-shadow: 0 0 0 3px rgba(79, 195, 247, 0.2);
+        }
+        
+        .level-value {
+            font-weight: 700;
+            color: #4fc3f7;
+            font-size: 1.2rem;
+            min-width: 40px;
+            text-align: center;
+        }
+        
+        .level-slider {
+            flex: 1;
+            -webkit-appearance: none;
+            height: 8px;
+            border-radius: 4px;
+            background: rgba(15, 25, 35, 0.8);
+            outline: none;
+            margin: 0 10px;
+        }
+        
+        .level-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #4fc3f7;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(79, 195, 247, 0.5);
+        }
+        
+        .level-slider::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #4fc3f7;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 0 10px rgba(79, 195, 247, 0.5);
+        }
+        
+        /* 分组结果面板 */
+        .group-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
             gap: 30px;
+            align-items: start;
         }
         
         .group {
-            flex: 1;
-            min-width: 320px;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
         }
         
         .group-header {
-            padding: 20px;
+            padding: 25px 20px;
             border-radius: 12px 12px 0 0;
             color: white;
             font-weight: 700;
-            font-size: 1.5rem;
+            font-size: 1.6rem;
             text-align: center;
             display: flex;
             justify-content: center;
             align-items: center;
             text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            min-height: 80px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
         }
         
         .team-red .group-header {
-            background: linear-gradient(135deg, #c31432 0%, #240b36 100%);
-            border-bottom: 3px solid #ff5252;
+            background: linear-gradient(135deg, #c31432 0%, #8b0000 100%);
+            border-bottom: 4px solid #ff5252;
+            box-shadow: 0 5px 15px rgba(195, 20, 50, 0.3);
         }
         
         .team-blue .group-header {
-            background: linear-gradient(135deg, #2193b0 0%, #6dd5ed 100%);
-            border-bottom: 3px solid #4fc3f7;
+            background: linear-gradient(135deg, #2193b0 0%, #1565c0 100%);
+            border-bottom: 4px solid #4fc3f7;
+            box-shadow: 0 5px 15px rgba(33, 147, 176, 0.3);
         }
         
         .group-list {
@@ -203,80 +286,126 @@
             background: rgba(20, 30, 48, 0.8);
             border-radius: 0 0 12px 12px;
             padding: 25px;
+            flex: 1;
             min-height: 320px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
         }
         
         .team-red .group-list {
-            border: 1px solid rgba(195, 20, 50, 0.3);
+            border: 2px solid rgba(195, 20, 50, 0.4);
+            border-top: none;
+            box-shadow: 0 8px 24px rgba(195, 20, 50, 0.2);
         }
         
         .team-blue .group-list {
-            border: 1px solid rgba(33, 147, 176, 0.3);
+            border: 2px solid rgba(33, 147, 176, 0.4);
+            border-top: none;
+            box-shadow: 0 8px 24px rgba(33, 147, 176, 0.2);
         }
         
         .group-item {
-            padding: 15px 20px;
-            margin-bottom: 15px;
-            background-color: rgba(30, 40, 60, 0.9);
+            padding: 18px 20px;
+            background-color: rgba(30, 40, 60, 0.95);
             border-radius: 10px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            transition: transform 0.2s, box-shadow 0.2s;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
         }
         
         .team-red .group-item {
-            border-left: 5px solid #c31432;
+            border-left: 6px solid #ff5252;
+            border-right: 2px solid rgba(255, 82, 82, 0.2);
         }
         
         .team-red .group-item:hover {
-            background-color: rgba(195, 20, 50, 0.1);
-            transform: translateX(5px);
+            background-color: rgba(195, 20, 50, 0.15);
+            transform: translateX(8px);
+            box-shadow: 0 8px 20px rgba(195, 20, 50, 0.3);
         }
         
         .team-blue .group-item {
-            border-left: 5px solid #2193b0;
+            border-left: 6px solid #4fc3f7;
+            border-right: 2px solid rgba(79, 195, 247, 0.2);
         }
         
         .team-blue .group-item:hover {
-            background-color: rgba(33, 147, 176, 0.1);
-            transform: translateX(5px);
+            background-color: rgba(33, 147, 176, 0.15);
+            transform: translateX(8px);
+            box-shadow: 0 8px 20px rgba(33, 147, 176, 0.3);
+        }
+        
+        .group-item-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            flex: 1;
         }
         
         .group-item-number {
-            font-weight: 700;
+            font-weight: 800;
             color: #fff;
-            font-size: 1.2rem;
+            font-size: 1.3rem;
             display: flex;
             align-items: center;
+            margin-bottom: 5px;
         }
         
         .group-item-number i {
-            margin-right: 10px;
+            margin-right: 12px;
+            font-size: 1.4rem;
         }
         
         .group-item-desc {
             color: #f0f0f0;
-            max-width: 70%;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            font-weight: 500;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-align: left;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        .group-item-level {
+            font-size: 1rem;
+            color: #ff8a00;
+            font-weight: 600;
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .group-item-level i {
+            margin-right: 8px;
         }
         
         .empty-group {
             color: #aaa;
             font-style: italic;
             text-align: center;
-            padding: 40px 0;
-            font-size: 1.1rem;
+            padding: 60px 0;
+            font-size: 1.2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .empty-group span {
+            font-size: 1rem;
+            margin-top: 10px;
+            color: #888;
         }
         
         .buttons-container {
             display: flex;
             justify-content: center;
             gap: 25px;
-            margin-top: 40px;
+            margin-top: 20px;
             padding: 30px;
             border-top: 1px solid rgba(100, 150, 200, 0.15);
             flex-wrap: wrap;
@@ -392,19 +521,187 @@
             color: #4fc3f7;
         }
         
+        /* 添加分组对比徽章 */
+        .team-badge {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .team-red .team-badge {
+            background: rgba(195, 20, 50, 0.3);
+            color: #ff5252;
+        }
+        
+        .team-blue .team-badge {
+            background: rgba(33, 147, 176, 0.3);
+            color: #4fc3f7;
+        }
+        
+        /* 新增：分组统计信息 */
+        .team-stats {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 25px;
+            background: rgba(15, 25, 35, 0.6);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .stat-value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fff;
+            margin-top: 5px;
+        }
+        
+        .team-red .stat-value {
+            color: #ff5252;
+        }
+        
+        .team-blue .stat-value {
+            color: #4fc3f7;
+        }
+        
+        /* 添加VS对战标志 */
+        .vs-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            margin: 20px 0;
+        }
+        
+        .vs-badge {
+            position: absolute;
+            background: linear-gradient(135deg, #ff8a00, #da1b60);
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 900;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 8px 20px rgba(255, 138, 0, 0.4);
+            z-index: 10;
+        }
+        
+        /* 平衡度指示器 */
+        .balance-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 15px 0;
+            padding: 10px;
+            background: rgba(15, 25, 35, 0.6);
+            border-radius: 8px;
+        }
+        
+        .balance-bar-container {
+            flex: 1;
+            height: 20px;
+            background: rgba(30, 40, 60, 0.8);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            margin: 0 15px;
+        }
+        
+        .balance-bar {
+            height: 100%;
+            width: 50%;
+            background: linear-gradient(to right, #c31432, #2193b0);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+        
+        .balance-text {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #4fc3f7;
+            min-width: 80px;
+            text-align: center;
+        }
+        
+        .balance-value {
+            font-weight: 700;
+            color: #ff8a00;
+        }
+        
+        /* 截图加载状态 */
+        .screenshot-loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            flex-direction: column;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .screenshot-loading-spinner {
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 5px solid #4fc3f7;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* 临时canvas元素（隐藏） */
+        .temp-canvas {
+            position: fixed;
+            top: -9999px;
+            left: -9999px;
+            opacity: 0;
+            pointer-events: none;
+        }
+        
         @media (max-width: 768px) {
             .main-content {
-                flex-direction: column;
                 padding: 20px;
+                gap: 20px;
             }
             
             .panel {
-                margin: 0;
                 padding: 20px;
             }
             
+            .items-container {
+                grid-template-columns: 1fr;
+            }
+            
             .group-container {
-                flex-direction: column;
+                grid-template-columns: 1fr;
+                gap: 20px;
             }
             
             .btn {
@@ -424,6 +721,36 @@
             
             .game-icons {
                 margin-top: 15px;
+            }
+            
+            .group-header {
+                font-size: 1.4rem;
+                padding: 20px;
+                min-height: 70px;
+            }
+            
+            .group-item-desc {
+                font-size: 1.1rem;
+            }
+            
+            .team-stats {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .stat-item {
+                min-width: 45%;
+            }
+            
+            .buttons-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
             }
         }
         
@@ -464,7 +791,6 @@
             <div class="header-content">
                 <div>
                     <h1><i class="fas fa-crosshairs"></i> 5v5竞技对战分组器</h1>
-                    <!-- <p class="subtitle">为《英雄联盟》、《CS2》等竞技游戏设计，公平随机分配两队玩家，优化游戏体验</p> -->
                 </div>
                 <div class="game-icons">
                     <i class="fab fa-steam" title="CS:GO/CS2"></i>
@@ -476,53 +802,111 @@
         </header>
         
         <div class="main-content">
+            <!-- 玩家列表面板（上方） -->
             <div class="panel">
                 <h2 class="panel-title"><i class="fas fa-users"></i> 玩家列表 (10名玩家)</h2>
+                
                 <div class="items-container" id="itemsContainer">
                     <!-- 10个玩家输入框将在这里动态生成 -->
                 </div>
                 
-                <div class="game-tip">
-                    <h3><i class="fas fa-lightbulb"></i> 使用提示</h3>
-                    <p>输入玩家游戏ID或昵称，支持LOL、CS2、Dota2等任何5v5竞技游戏。保存后数据将存储在浏览器本地，下次打开自动加载。</p>
-                </div>
             </div>
             
-            <div class="panel">
+            <!-- 分组结果面板（下方） -->
+            <div class="panel" id="groupResultPanel">
                 <h2 class="panel-title"><i class="fas fa-flag"></i> 对战分组结果</h2>
+                
+                <!-- 添加VS对战标志 -->
+                <div class="vs-container">
+                    <div class="vs-badge">VS</div>
+                </div>
+                
+                <!-- 平衡度指示器 -->
+                <div class="balance-indicator">
+                    <div class="balance-text">红队优势</div>
+                    <div class="balance-bar-container">
+                        <div class="balance-bar" id="balanceBar"></div>
+                    </div>
+                    <div class="balance-text">蓝队优势</div>
+                    <div class="balance-text">平衡度: <span class="balance-value" id="balanceValue">50%</span></div>
+                </div>
+                
                 <div class="group-container">
                     <div class="group team-red">
                         <div class="group-header">
-                            <i class="fas fa-fire"></i> 红队
+                            <i class="fas fa-fire team-badge"></i> 红队
                         </div>
+                        
+                        <!-- 分组统计信息 -->
+                        <div class="team-stats">
+                            <div class="stat-item">
+                                <span>成员数量</span>
+                                <div class="stat-value" id="redCount">0</div>
+                            </div>
+                            <div class="stat-item">
+                                <span>队长</span>
+                                <div class="stat-value" id="redCaptain">-</div>
+                            </div>
+                            <div class="stat-item">
+                                <span>平均等级</span>
+                                <div class="stat-value" id="redAvg">-</div>
+                            </div>
+                            <div class="stat-item">
+                                <span>总等级</span>
+                                <div class="stat-value" id="redTotal">0</div>
+                            </div>
+                        </div>
+                        
                         <ul class="group-list" id="groupA">
-                            <li class="empty-group">等待分组结果...<br><span style="font-size: 0.9rem; color: #888;">点击"开始分组"按钮随机分配</span></li>
+                            <li class="empty-group">等待分组结果...<br><span>点击下方"智能分组"按钮开始分配</span></li>
                         </ul>
                     </div>
                     
                     <div class="group team-blue">
                         <div class="group-header">
-                            <i class="fas fa-shield-alt"></i> 蓝队
+                            <i class="fas fa-shield-alt team-badge"></i> 蓝队
                         </div>
+                        
+                        <!-- 分组统计信息 -->
+                        <div class="team-stats">
+                            <div class="stat-item">
+                                <span>成员数量</span>
+                                <div class="stat-value" id="blueCount">0</div>
+                            </div>
+                            <div class="stat-item">
+                                <span>队长</span>
+                                <div class="stat-value" id="blueCaptain">-</div>
+                            </div>
+                            <div class="stat-item">
+                                <span>平均等级</span>
+                                <div class="stat-value" id="blueAvg">-</div>
+                            </div>
+                            <div class="stat-item">
+                                <span>总等级</span>
+                                <div class="stat-value" id="blueTotal">0</div>
+                            </div>
+                        </div>
+                        
                         <ul class="group-list" id="groupB">
-                            <li class="empty-group">等待分组结果...<br><span style="font-size: 0.9rem; color: #888;">点击"开始分组"按钮随机分配</span></li>
+                            <li class="empty-group">等待分组结果...<br><span>点击下方"智能分组"按钮开始分配</span></li>
                         </ul>
                     </div>
                 </div>
                 
                 <div class="game-tip">
-                    <h3><i class="fas fa-random"></i> 分组算法说明</h3>
-                    <p>使用Fisher-Yates洗牌算法随机分配玩家，确保分组完全随机公平，避免人为偏袒。</p>
+                    <h3><i class="fas fa-random"></i> 智能分组算法说明</h3>
+                    <p>使用混合算法：首先随机打乱玩家，然后使用贪心算法进行等级平衡分配，确保两队等级总和尽量接近。算法会多次尝试并选择最优平衡方案，同时保持一定的随机性，避免单调重复。</p>
                 </div>
             </div>
         </div>
         
+        <!-- 只保留底部的三个大按钮 -->
         <div class="buttons-container">
             <button class="btn btn-secondary" id="saveBtn">
                 <i class="fas fa-save"></i> 保存玩家列表
             </button>
             <button class="btn btn-primary" id="groupBtn">
-                <i class="fas fa-play"></i> 开始随机分组
+                <i class="fas fa-play"></i> 智能分组
             </button>
             <button class="btn btn-secondary" id="resetBtn">
                 <i class="fas fa-redo"></i> 重置默认列表
@@ -537,24 +921,32 @@
     
     <div class="notification" id="notification"></div>
     
+    <!-- 截图加载状态 -->
+    <div class="screenshot-loading" id="screenshotLoading" style="display: none;">
+        <div class="screenshot-loading-spinner"></div>
+        <div>正在生成分组结果截图...</div>
+    </div>
+    
+    <!-- 临时canvas元素用于截图 -->
+    <canvas class="temp-canvas" id="tempCanvas"></canvas>
+    
+    <!-- 引入html2canvas库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
     <script>
-        // 初始玩家数据 - 适合游戏场景
+        // 初始玩家数据 - 包含名称和等级
         const defaultPlayers = [
-            "曹峥",
-            "马凯",
-            "周洪昊",
-            "潘鼎元",
-            "胡家瑞",
-            "孙祥瑞",
-            "李思凡",
-            "李嘉起",
-            "韩林松",
-            "姚一康"
+            { name: "曹峥", level: 50 },
+            { name: "马凯", level: 50 },
+            { name: "周洪昊", level: 50 },
+            { name: "潘鼎元", level: 50 },
+            { name: "胡家瑞", level: 50 },
+            { name: "孙祥瑞", level: 50 },
+            { name: "李思凡", level: 50 },
+            { name: "李嘉起", level: 50 },
+            { name: "韩林松", level: 50 },
+            { name: "姚一康", level: 50 }
         ];
-        
-        // 可选游戏角色/位置标签
-        const roleTags = ["上单", "打野", "中单", "ADC", "辅助"];
-        const roleTags2 = ["突破手", "狙击手", "支援", "指挥", "自由人"];
         
         // DOM 元素
         const itemsContainer = document.getElementById('itemsContainer');
@@ -564,6 +956,21 @@
         const groupBtn = document.getElementById('groupBtn');
         const resetBtn = document.getElementById('resetBtn');
         const notification = document.getElementById('notification');
+        const balanceBar = document.getElementById('balanceBar');
+        const balanceValue = document.getElementById('balanceValue');
+        const screenshotLoading = document.getElementById('screenshotLoading');
+        const tempCanvas = document.getElementById('tempCanvas');
+        const groupResultPanel = document.getElementById('groupResultPanel');
+        
+        // 统计信息元素
+        const redCount = document.getElementById('redCount');
+        const redCaptain = document.getElementById('redCaptain');
+        const redAvg = document.getElementById('redAvg');
+        const redTotal = document.getElementById('redTotal');
+        const blueCount = document.getElementById('blueCount');
+        const blueCaptain = document.getElementById('blueCaptain');
+        const blueAvg = document.getElementById('blueAvg');
+        const blueTotal = document.getElementById('blueTotal');
         
         // 从本地存储加载数据或使用默认数据
         let players = loadPlayers();
@@ -577,64 +984,188 @@
                 item.className = 'item';
                 item.innerHTML = `
                     <div class="item-number">
-                        <i class="fas fa-user"></i> 玩家 ${i + 1} 
+                        <i class="fas fa-user"></i> 玩家 ${i + 1}
+                        <span class="level-value" id="levelValue${i}">${players[i].level}</span>
                     </div>
-                    <input type="text" class="item-input" data-id="${i}" value="${players[i]}" placeholder="输入玩家游戏ID...">
+                    <input type="text" class="item-input" data-id="${i}" value="${players[i].name}" placeholder="输入玩家游戏ID...">
+                    <div class="level-container">
+                        <div class="level-label">等级:</div>
+                        <div class="level-input-wrapper">
+                            <input type="range" min="1" max="100" value="${players[i].level}" class="level-slider" data-id="${i}" id="levelSlider${i}">
+                        </div>
+                    </div>
                 `;
                 itemsContainer.appendChild(item);
+                
+                // 为滑块添加事件监听
+                const slider = document.getElementById(`levelSlider${i}`);
+                const levelValue = document.getElementById(`levelValue${i}`);
+                
+                slider.addEventListener('input', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    const value = parseInt(this.value);
+                    players[id].level = value;
+                    levelValue.textContent = value;
+                });
             }
             
-            // 添加输入事件监听器
+            // 添加名称输入事件监听器
             document.querySelectorAll('.item-input').forEach(input => {
                 input.addEventListener('input', function() {
                     const id = parseInt(this.getAttribute('data-id'));
-                    players[id] = this.value;
+                    players[id].name = this.value;
                 });
             });
         }
         
-        
         // 从本地存储加载玩家
         function loadPlayers() {
-            const saved = localStorage.getItem('gamePlayers');
+            const saved = localStorage.getItem('gamePlayersWithLevel');
             if (saved) {
                 try {
-                    return JSON.parse(saved);
+                    const parsed = JSON.parse(saved);
+                    // 确保数据格式正确
+                    if (Array.isArray(parsed) && parsed.length === 10 && parsed[0].name !== undefined) {
+                        return parsed;
+                    } else {
+                        // 数据格式不正确，重置为默认值
+                        return JSON.parse(JSON.stringify(defaultPlayers));
+                    }
                 } catch (e) {
-                    return [...defaultPlayers];
+                    return JSON.parse(JSON.stringify(defaultPlayers));
                 }
             }
-            return [...defaultPlayers];
+            return JSON.parse(JSON.stringify(defaultPlayers));
         }
         
         // 保存玩家到本地存储
         function savePlayers() {
-            localStorage.setItem('gamePlayers', JSON.stringify(players));
+            localStorage.setItem('gamePlayersWithLevel', JSON.stringify(players));
             showNotification('玩家列表已保存到本地浏览器', 'success');
         }
         
-        // 随机分组函数
-        function groupPlayers() {
-            // 创建玩家索引数组 [0, 1, 2, ..., 9]
-            let playerIndices = Array.from({length: 10}, (_, i) => i);
+        // 智能分组函数 - 合并随机性和等级平衡
+        function smartGroupPlayers() {
+            // 方法1: 先随机分配，然后进行微调优化
+            let bestRedTeam = [];
+            let bestBlueTeam = [];
+            let bestBalance = Infinity;
             
-            // Fisher-Yates 洗牌算法
-            for (let i = playerIndices.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [playerIndices[i], playerIndices[j]] = [playerIndices[j], playerIndices[i]];
+            // 尝试多次随机分组，选择最平衡的一个
+            for (let attempt = 0; attempt < 20; attempt++) {
+                // 创建玩家索引数组并随机打乱
+                let playerIndices = Array.from({length: 10}, (_, i) => i);
+                shuffleArray(playerIndices);
+                
+                // 使用贪心算法分配
+                const redTeam = [];
+                const blueTeam = [];
+                let redTotal = 0;
+                let blueTotal = 0;
+                
+                // 按等级排序（但保持随机性）
+                const sortedPlayers = [...playerIndices].sort((a, b) => players[b].level - players[a].level);
+                
+                // 分配玩家
+                for (let i = 0; i < sortedPlayers.length; i++) {
+                    const playerIndex = sortedPlayers[i];
+                    
+                    // 随机决定分配规则，增加随机性
+                    if (Math.random() < 0.3) {
+                        // 30%概率随机分配
+                        if (redTeam.length < 5 && (blueTeam.length >= 5 || Math.random() < 0.5)) {
+                            redTeam.push(playerIndex);
+                            redTotal += players[playerIndex].level;
+                        } else {
+                            blueTeam.push(playerIndex);
+                            blueTotal += players[playerIndex].level;
+                        }
+                    } else {
+                        // 70%概率按等级平衡分配
+                        if (redTotal <= blueTotal && redTeam.length < 5) {
+                            redTeam.push(playerIndex);
+                            redTotal += players[playerIndex].level;
+                        } else if (blueTeam.length < 5) {
+                            blueTeam.push(playerIndex);
+                            blueTotal += players[playerIndex].level;
+                        } else {
+                            // 如果一队已满，分配到另一队
+                            if (redTeam.length < 5) {
+                                redTeam.push(playerIndex);
+                                redTotal += players[playerIndex].level;
+                            } else {
+                                blueTeam.push(playerIndex);
+                                blueTotal += players[playerIndex].level;
+                            }
+                        }
+                    }
+                }
+                
+                // 计算平衡度
+                const totalLevel = redTotal + blueTotal;
+                const balance = Math.abs(redTotal - blueTotal) / totalLevel;
+                
+                // 记录最佳分组
+                if (balance < bestBalance) {
+                    bestBalance = balance;
+                    bestRedTeam = [...redTeam];
+                    bestBlueTeam = [...blueTeam];
+                }
+                
+                // 如果已经找到非常平衡的分组，提前结束
+                if (bestBalance < 0.05) {
+                    break;
+                }
             }
             
-            // 前5个为红队，后5个为蓝队
-            const redTeam = playerIndices.slice(0, 5);
-            const blueTeam = playerIndices.slice(5, 10);
+            // 对最终结果进行洗牌，增加随机性
+            shuffleArray(bestRedTeam);
+            shuffleArray(bestBlueTeam);
+            
+            return { redTeam: bestRedTeam, blueTeam: bestBlueTeam, balance: bestBalance };
+        }
+        
+        // 辅助函数：洗牌算法
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+        
+        // 分组函数
+        function groupPlayers() {
+            const { redTeam, blueTeam, balance } = smartGroupPlayers();
             
             // 显示分组结果
             displayTeamResults(redTeam, blueTeam);
             
             // 保存分组结果到本地存储
-            localStorage.setItem('lastGrouping', JSON.stringify({redTeam, blueTeam}));
+            localStorage.setItem('lastGrouping', JSON.stringify({
+                redTeam, 
+                blueTeam
+            }));
             
-            showNotification('分组完成！已随机分为红队和蓝队', 'info');
+            // 更新统计信息
+            updateTeamStats(redTeam, blueTeam, balance);
+            
+            // 根据平衡度显示不同消息
+            let balanceMessage;
+            if (balance < 0.05) {
+                balanceMessage = '分组完成！两队等级非常平衡';
+            } else if (balance < 0.1) {
+                balanceMessage = '分组完成！两队等级基本平衡';
+            } else {
+                balanceMessage = '分组完成！两队等级有一定差异';
+            }
+            
+            showNotification(balanceMessage, 'info');
+            
+            // 自动截图分组结果到剪贴板
+            setTimeout(() => {
+                captureGroupResult();
+            }, 800); // 等待UI渲染完成
         }
         
         // 显示分组结果
@@ -651,11 +1182,16 @@
                     const item = document.createElement('li');
                     item.className = 'group-item';
                     item.innerHTML = `
-                        <div class="group-item-number">
-                            <i class="fas fa-user"></i> 玩家 ${playerIndex + 1}
-                        </div>
-                        <div class="group-item-desc" title="${players[playerIndex]}">
-                            ${players[playerIndex]}
+                        <div class="group-item-info">
+                            <div class="group-item-number">
+                                <i class="fas fa-user"></i> 玩家 ${playerIndex + 1}
+                            </div>
+                            <div class="group-item-desc" title="${players[playerIndex].name}">
+                                ${players[playerIndex].name}
+                            </div>
+                            <div class="group-item-level">
+                                <i class="fas fa-chart-line"></i> 等级: ${players[playerIndex].level}
+                            </div>
                         </div>
                     `;
                     groupA.appendChild(item);
@@ -670,15 +1206,159 @@
                     const item = document.createElement('li');
                     item.className = 'group-item';
                     item.innerHTML = `
-                        <div class="group-item-number">
-                            <i class="fas fa-user"></i> 玩家 ${playerIndex + 1}
-                        </div>
-                        <div class="group-item-desc" title="${players[playerIndex]}">
-                            ${players[playerIndex]}
+                        <div class="group-item-info">
+                            <div class="group-item-number">
+                                <i class="fas fa-user"></i> 玩家 ${playerIndex + 1}
+                            </div>
+                            <div class="group-item-desc" title="${players[playerIndex].name}">
+                                ${players[playerIndex].name}
+                            </div>
+                            <div class="group-item-level">
+                                <i class="fas fa-chart-line"></i> 等级: ${players[playerIndex].level}
+                            </div>
                         </div>
                     `;
                     groupB.appendChild(item);
                 });
+            }
+        }
+        
+        // 更新队伍统计信息和平衡度指示器
+        function updateTeamStats(redTeam, blueTeam, balance) {
+            // 计算红队统计
+            redCount.textContent = redTeam.length;
+            let redSum = 0;
+            if (redTeam.length > 0) {
+                redCaptain.textContent = players[redTeam[0]].name;
+                redTeam.forEach(index => {
+                    redSum += players[index].level;
+                });
+                const redAverage = Math.round(redSum / redTeam.length);
+                redAvg.textContent = redAverage;
+                redTotal.textContent = redSum;
+            } else {
+                redCaptain.textContent = "-";
+                redAvg.textContent = "-";
+                redTotal.textContent = "0";
+            }
+            
+            // 计算蓝队统计
+            blueCount.textContent = blueTeam.length;
+            let blueSum = 0;
+            if (blueTeam.length > 0) {
+                blueCaptain.textContent = players[blueTeam[0]].name;
+                blueTeam.forEach(index => {
+                    blueSum += players[index].level;
+                });
+                const blueAverage = Math.round(blueSum / blueTeam.length);
+                blueAvg.textContent = blueAverage;
+                blueTotal.textContent = blueSum;
+            } else {
+                blueCaptain.textContent = "-";
+                blueAvg.textContent = "-";
+                blueTotal.textContent = "0";
+            }
+            
+            // 更新平衡度指示器
+            updateBalanceIndicator(redSum, blueSum, balance);
+        }
+        
+        // 更新平衡度指示器
+        function updateBalanceIndicator(redSum, blueSum, balance) {
+            const total = redSum + blueSum;
+            let balancePercentage;
+            let barPosition;
+            
+            if (total === 0) {
+                balancePercentage = 50;
+                barPosition = 50;
+            } else {
+                // 计算平衡度百分比 (0-100%)
+                balancePercentage = Math.round((1 - balance) * 100);
+                
+                // 计算平衡条位置 (0-100%)
+                if (redSum > blueSum) {
+                    // 红队优势
+                    const advantage = (redSum - blueSum) / total;
+                    barPosition = 50 + (advantage * 25); // 50-75%
+                } else if (blueSum > redSum) {
+                    // 蓝队优势
+                    const advantage = (blueSum - redSum) / total;
+                    barPosition = 50 - (advantage * 25); // 25-50%
+                } else {
+                    // 完全平衡
+                    barPosition = 50;
+                }
+            }
+            
+            // 更新UI
+            balanceValue.textContent = `${balancePercentage}%`;
+            balanceBar.style.width = `${barPosition}%`;
+            
+            // 根据平衡度调整颜色
+            if (balancePercentage >= 90) {
+                balanceValue.style.color = '#56ab2f'; // 绿色
+                balanceBar.style.background = 'linear-gradient(to right, #c31432, #56ab2f, #2193b0)';
+            } else if (balancePercentage >= 80) {
+                balanceValue.style.color = '#ff8a00'; // 橙色
+                balanceBar.style.background = 'linear-gradient(to right, #c31432, #ff8a00, #2193b0)';
+            } else {
+                balanceValue.style.color = '#ff5252'; // 红色
+                balanceBar.style.background = 'linear-gradient(to right, #c31432, #ff5252, #2193b0)';
+            }
+        }
+        
+        // 捕获分组结果并复制到剪贴板
+        async function captureGroupResult() {
+            try {
+                // 显示加载状态
+                screenshotLoading.style.display = 'flex';
+                
+                // 等待一小段时间确保UI完全渲染
+                await new Promise(resolve => setTimeout(resolve, 300));
+                
+                // 使用html2canvas捕获分组结果面板
+                const canvas = await html2canvas(groupResultPanel, {
+                    backgroundColor: null, // 透明背景
+                    scale: 2, // 提高分辨率
+                    useCORS: true, // 允许跨域图片
+                    logging: false, // 关闭日志
+                    allowTaint: true, // 允许污染
+                    onclone: function(clonedDoc) {
+                        // 在克隆的文档中调整样式以确保截图效果
+                        const clonedPanel = clonedDoc.getElementById('groupResultPanel');
+                        if (clonedPanel) {
+                            // 确保面板有足够的空间显示所有内容
+                            clonedPanel.style.overflow = 'visible';
+                            clonedPanel.style.maxHeight = 'none';
+                        }
+                    }
+                });
+                
+                // 将canvas转换为blob
+                const blob = await new Promise(resolve => {
+                    canvas.toBlob(resolve, 'image/png', 1.0);
+                });
+                
+                // 复制到剪贴板
+                if (navigator.clipboard && navigator.clipboard.write) {
+                    const clipboardItem = new ClipboardItem({ 'image/png': blob });
+                    await navigator.clipboard.write([clipboardItem]);
+                    showNotification('分组结果已截图并复制到剪贴板，可以直接粘贴分享！', 'success');
+                } else {
+                    // 备用方法：通过创建临时链接下载
+                    const link = document.createElement('a');
+                    link.download = '5v5分组结果.png';
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                    showNotification('分组结果已保存为图片，请手动复制分享！', 'info');
+                }
+            } catch (error) {
+                console.error('截图失败:', error);
+                showNotification('截图失败，请手动截图分享', 'info');
+            } finally {
+                // 隐藏加载状态
+                screenshotLoading.style.display = 'none';
             }
         }
         
@@ -695,8 +1375,29 @@
         // 重置玩家为默认值
         function resetPlayers() {
             if (confirm('确定要重置所有玩家为默认列表吗？这将覆盖您已保存的玩家列表。')) {
-                players = [...defaultPlayers];
+                players = JSON.parse(JSON.stringify(defaultPlayers));
                 initPlayers();
+                
+                // 重置分组结果
+                groupA.innerHTML = '<li class="empty-group">等待分组结果...<br><span>点击"智能分组"按钮开始分配</span></li>';
+                groupB.innerHTML = '<li class="empty-group">等待分组结果...<br><span>点击"智能分组"按钮开始分配</span></li>';
+                
+                // 重置统计信息
+                redCount.textContent = "0";
+                redCaptain.textContent = "-";
+                redAvg.textContent = "-";
+                redTotal.textContent = "0";
+                blueCount.textContent = "0";
+                blueCaptain.textContent = "-";
+                blueAvg.textContent = "-";
+                blueTotal.textContent = "0";
+                
+                // 重置平衡度指示器
+                balanceValue.textContent = "50%";
+                balanceBar.style.width = "50%";
+                balanceValue.style.color = "#ff8a00";
+                balanceBar.style.background = 'linear-gradient(to right, #c31432, #2193b0)';
+                
                 showNotification('玩家列表已重置为默认值', 'info');
             }
         }
@@ -716,7 +1417,15 @@
                 try {
                     const {redTeam, blueTeam} = JSON.parse(savedGrouping);
                     if (Array.isArray(redTeam) && Array.isArray(blueTeam)) {
+                        // 计算平衡度
+                        let redSum = 0, blueSum = 0;
+                        redTeam.forEach(index => redSum += players[index].level);
+                        blueTeam.forEach(index => blueSum += players[index].level);
+                        const total = redSum + blueSum;
+                        const balance = total > 0 ? Math.abs(redSum - blueSum) / total : 0;
+                        
                         displayTeamResults(redTeam, blueTeam);
+                        updateTeamStats(redTeam, blueTeam, balance);
                     }
                 } catch (e) {
                     // 忽略解析错误
