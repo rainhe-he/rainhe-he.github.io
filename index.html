@@ -1320,10 +1320,10 @@
                 // 使用html2canvas捕获分组结果面板
                 const canvas = await html2canvas(groupResultPanel, {
                     backgroundColor: null, // 透明背景
-                    scale: 2, // 提高分辨率
+                    scale: 0.9, // 提高分辨率
                     useCORS: true, // 允许跨域图片
                     logging: false, // 关闭日志
-                    allowTaint: true, // 允许污染
+                    allowTaint: false, // 允许污染
                     onclone: function(clonedDoc) {
                         // 在克隆的文档中调整样式以确保截图效果
                         const clonedPanel = clonedDoc.getElementById('groupResultPanel');
